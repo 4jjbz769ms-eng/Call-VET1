@@ -237,7 +237,7 @@ function renderQ(){const rk={'':0,noans:1,later:2,pickup:3},OR=['Smart','Metfone
   if(g!==last){const co=colG.has(g),pre=last?'</div>':'';last=g;const lab=x.bad?`❌ លេខខុស · ${gc[g]}`:`${SI[s]}${on(x.p)} · ${gc[g]}`,ds=x.bad?'p':(s||'p'),gcol=x.bad?'#b91c1c':(OPS[on(x.p)]||['#64748b'])[0];head=pre+`<div data-s="${ds}" class="grp gh${co?' co':''}" data-g="${esc(g)}" role="button" aria-expanded="${!co}" onclick="togG(this)" style="--g:${gcol}"><span>${em(lab)}</span><span class="gar">${GAR}</span></div><div class="gb${co?' c':''}">`}
   const b=(k,t)=>`<button class="stb${s===k?' on':''}" style="--k:${QS[k]}" onclick="qSt(${i},'${k}')">${em(t)}</button>`,
   sts=`<div class="sts">${b('pickup','✅ តេរួច')}${b('noans','📵 មិនលើក')}${b('later','📴 តេមិនចូល')}</div>`,
-  wn=x.w?'<div class="wn">⚠️ ប្រុងប្រយ័ត្ន '+esc(x.p)+'<br>លេខផ្ញើ ដូចលេខទទួល ពេលដកអីវ៉ាន់ ឆែកលេខភ្ញៀវ</div>':'';
+  wn=x.w?'<div class="wn">⚠️ ប្រុងប្រយ័ត្ន <span style="background:#facc15;color:#422006;padding:1px 9px;border-radius:8px;font-weight:800">'+esc(x.p)+'</span><br>លេខផ្ញើ ដូចលេខ ទទួល ពេលដកអីវ៉ាន់ ត្រូវឆែកលេខភ្ញៀវ ជាដាច់ខាត ព្រោះខ្លាចជាអីវ៉ាន់ កាក់លុយ</div>':'';
   if(x.bad)return head+`<div data-s="p" class="item q q-bad"><span>❌</span><div class="i"><b>${esc(x.p)}</b>${cp(x.p)}<small class="bad">លេខខុស · ${x.p.length} ខ្ទង់${x.sn?' · អ្នកផ្ញើ '+esc(x.sn):''}</small></div>${x.sn?`<a class="b tel" href="tel:${esc(x.sn)}" aria-label="ហៅអ្នកផ្ញើ">📞</a>`:''}<button class="b" style="background:#f59e0b" onclick="fixBad(${i})" aria-label="កែលេខ">✏️</button><button class="b r" onclick="delBad(${i})" aria-label="លុប">🗑️</button></div>`;
   if(!c)return head+`<div data-s="${s||'p'}" class="item q q-${s||'p'}"><span>📤</span><div class="i"><b>${esc(x.p)}</b>${opb(x.p)}${cp(x.p)}${x.k>1?'<small>📦×'+x.k+'</small>':''}</div><a class="b tel" href="tel:${esc(x.p)}" aria-label="ហៅ">📞</a>${tgb(x,0)}${sts}${wn}</div>`;
   return head+`<div data-s="${s||'p'}" class="item q q-${s||'p'}"><span>📤</span><div class="i"><b>${esc(x.p)}</b>${opb(x.p)}${cp(x.p)}<small>${esc(c.n)} · ${money(c.f)}${x.k>1?' · 📦×'+x.k:''}${x.done?' · 🖨️ ព្រីនរួច':''}</small></div><a class="b tel" href="tel:${esc(x.p)}" aria-label="ហៅ">📞</a>${tgb(x,x.cid)}<button class="b" onclick="printQ(${i})">ព្រីន</button>${sts}${wn}</div>`}).join('')+(last?'</div>':''):'<small>គ្មានលទ្ធផល</small>';applyF()}
@@ -317,8 +317,16 @@ async function pdfReceivers(buf){const lib=await loadPdfjs(),doc=await lib.getDo
   toks.sort((a,b)=>b.y-a.y||a.x-b.x);const cl=[];toks.forEach(t=>{const c=cl[cl.length-1];if(c&&Math.abs(c.y-t.y)<=4)c.t.push(t);else cl.push({y:t.y,t:[t]})});
   cl.forEach(c=>{c.t.sort((a,b)=>a.x-b.x);rows++;if(c.t.length>=2)nums.push(tok(c.t[1].n,c.t[0].n,c.t[0].n===c.t[1].n))})}
  const pages=doc.numPages;try{await doc.destroy()}catch(e){}return{nums,rows,pages}}
-function ocrRows(words){const toks=[];words.forEach(w=>{splitNums(String(w.t).replace(/\s/g,'')).forEach((n,j)=>toks.push({n,x:w.x0+j,cx:(w.x0+w.x1)/2+j,y:(w.y0+w.y1)/2,h:w.y1-w.y0}))});
- if(!toks.length)return{lines:[],rows:0,usePair:false,skip:0};const hs=toks.map(t=>t.h).sort((a,b)=>a-b),tol=Math.max(6,hs[hs.length>>1]*0.6);
+function ocrCols(toks){if(toks.length<2)return null;const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],mw=med(toks.map(t=>t.w||1)),xs=toks.map(t=>t.cx).sort((a,b)=>a-b);
+ let gi=-1,gm=0,big=0;for(let i=1;i<xs.length;i++){const g=xs[i]-xs[i-1];if(g>mw*0.5)big++;if(g>gm){gm=g;gi=i}}
+ if(big!==1||gm<mw*0.5)return null;const cut=(xs[gi-1]+xs[gi])/2,L=toks.filter(t=>t.cx<cut).sort((a,b)=>a.y-b.y),R=toks.filter(t=>t.cx>=cut).sort((a,b)=>a.y-b.y);
+ if(!L.length||!R.length)return null;const lines=[];let skip=0;
+ if(L.length===R.length){R.forEach((r,i)=>lines.push(tok(r.n,L[i].n,L[i].n===r.n)));return{lines,rows:R.length,usePair:true,skip}}
+ const pitch=R.length>1?med(R.slice(1).map((t,i)=>t.y-R[i].y)):(L.length>1?med(L.slice(1).map((t,i)=>t.y-L[i].y)):1e9),used=new Set();
+ R.forEach(r=>{let bi=-1,bd=1e9;L.forEach((l,i)=>{if(used.has(i))return;const d=Math.abs(l.y-r.y);if(d<bd){bd=d;bi=i}});if(bi>=0&&bd<=Math.max(pitch*0.6,r.h)){used.add(bi);lines.push(tok(r.n,L[bi].n,L[bi].n===r.n))}else lines.push(r.n)});
+ skip=L.length-used.size;return{lines,rows:R.length,usePair:true,skip}}
+function ocrRows(words){const toks=[];words.forEach(w=>{splitNums(String(w.t).replace(/\s/g,'')).forEach((n,j)=>toks.push({n,x:w.x0+j,cx:(w.x0+w.x1)/2+j,y:(w.y0+w.y1)/2,h:w.y1-w.y0,w:w.x1-w.x0}))});
+ if(!toks.length)return{lines:[],rows:0,usePair:false,skip:0};{const cr=ocrCols(toks);if(cr)return cr}const hs=toks.map(t=>t.h).sort((a,b)=>a-b),tol=Math.max(6,hs[hs.length>>1]*0.6);
  toks.sort((a,b)=>a.y-b.y||a.x-b.x);const rows=[];toks.forEach(t=>{const r=rows[rows.length-1];if(r&&Math.abs(r.y-t.y)<=tol){r.t.push(t);r.y=(r.y*(r.t.length-1)+t.y)/r.t.length}else rows.push({y:t.y,t:[t]})});
  rows.forEach(r=>r.t.sort((a,b)=>a.x-b.x));const pairs=rows.filter(r=>r.t.length>=2),usePair=pairs.length>=Math.max(1,rows.length*0.6),lines=[];let skip=0;
  if(usePair){const med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],mL=med(pairs.map(r=>r.t[0].cx)),mR=med(pairs.map(r=>r.t[1].cx));
