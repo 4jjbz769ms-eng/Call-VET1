@@ -131,6 +131,11 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px so
 nav{justify-content:center}
 .item.q>.b.logo-only.tgred .ti{filter:hue-rotate(150deg) saturate(2.4) brightness(.95)}
 .okc{display:block;margin:0 auto 10px;width:58px;height:58px;min-width:58px;padding:0!important;border-radius:50%!important;background:#fdba74!important;color:#7c2d12!important;font-size:12px!important;line-height:1;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(234,138,40,.35)}
+#impt{background:var(--pri)!important;color:#fff!important;border:0!important;font-weight:700}
+#impt::placeholder{color:rgba(255,255,255,.85)}
+.item.q>.b.tel,.item.q>.b.logo-only{width:40px;min-width:40px;height:40px;touch-action:manipulation;transition:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.item.q>.b.logo-only .ti,.item.q>.b.logo-only img{width:40px;height:40px;border-radius:12px}
+.item.q>.b.tel:active,.item.q>.b.logo-only:active{transform:scale(.86);filter:brightness(.88)}
 </style></head><body>
 <header><div id="logo"></div><div id="st" style="font-size:11px;opacity:.85;margin-top:4px"></div><button id="logoBtn" onclick="$('logoSet').classList.add('on')" aria-label="Setting">⚙️</button></header>
 <div id="logoSet"><div class="sh"><b>⚙️</b><button class="b r" onclick="$('logoSet').classList.remove('on')" aria-label="បិទ">✕ បិទ</button></div><div class="sb">
@@ -139,15 +144,13 @@ nav{justify-content:center}
 <div class="row"><button class="b r" onclick="$('lt').value='';saveLogo()">🗑️ លុបអក្សរ</button></div>
 <label>សារផ្ញើអតិថិជន</label><textarea id="mt" rows="4" oninput="db.msg=this.value;save()"></textarea>
 <label>⏱ វិនាទី Telegram (ចុច Telegram រួចត្រឡប់មកវិញមុនវិនាទីនេះ → ប៊ូតុងក្លាយជាក្រហម · ចាប់ពី 1 ឡើងទៅ)</label><div class="row"><button class="b g" onclick="tgSec(-1)">−</button><input id="tgs" type="number" min="1" step="1" inputmode="numeric" style="text-align:center" oninput="tgSec(0)"><button class="b g" onclick="tgSec(1)">+</button><span>វិនាទី</span></div>
-<div class="sec">💾 ទិន្នន័យ (Backup)</div><div class="row" style="gap:10px"><button class="b" style="flex:1" onclick="backup()">⬇️ ទាញ Backup</button><button class="b g" style="flex:1" onclick="$('rf').click()">⬆️ ស្តារ</button></div><input id="rf" type="file" accept=".json,application/json" style="display:none" onchange="restore(this)">
-<small style="color:var(--mut);display:block;margin-top:6px">ទាញ Backup ជាប្រចាំ ដើម្បីកុំឲ្យបាត់ទិន្នន័យពេលប្តូរទូរស័ព្ទ ឬលុប browser។</small>
 </div></div>
 <main>
 
 
 <section class="pg" id="p2">
 <div class="card"><b>១. ជ្រើសឯកសារ PDF / Excel / .csv / .txt (ឬរូបភាពក្នុងទូរស័ព្ទ)</b><button class="b" style="width:100%;margin-top:8px" onclick="$('impf').click()">📁 ជ្រើសឯកសារ</button><input id="impf" type="file" accept="image/*,.pdf,.xlsx,.csv,.txt,application/pdf,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="impFile(this)"></div>
-<div class="card"><b>២. Paste លេខ ឬ Paste រូបភាព (Screenshot/PNG)</b><textarea id="impt" rows="1" style="margin-top:8px;height:42px;min-height:42px;resize:none;overflow:hidden" oninput="impSum()" onpaste="impPaste(event)" placeholder="Paste លេខ ឬរូបភាពនៅទីនេះ&#10;015937947&#10;012123123"></textarea><div id="imps" style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.7"></div></div>
+<div class="card"><b>២. Paste លេខ ឬ Paste រូបភាព (Screenshot/PNG)</b><textarea id="impt" rows="1" style="margin-top:8px;height:42px;min-height:42px;resize:none;overflow:hidden" oninput="impSum()" onpaste="impPaste(event)" placeholder="Paste លេខ ឬរូបភាពនៅទីនេះ"></textarea><div id="imps" style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.7"></div></div>
 <button class="b okc" aria-label="យល់ព្រម" title="យល់ព្រម" onclick="impAdd()">យល់ព្រម</button>
 <div class="card" style="padding-top:6px"><div class="row" style="justify-content:space-between;margin:0"><b style="color:#2f8bff;font-size:16px;-webkit-text-stroke:.5px #2f8bff;text-shadow:0 1px 1px rgba(37,99,235,.12)">លទ្ធផល</b><span style="display:flex;gap:6px"><button class="b r" style="padding:4px 10px;font-size:12px;border-radius:9px" onclick="if(confirm('Reset លេខទាំងអស់ (ត្រូវហៅ · តេរួច · មិនលើក · តេមិនចូល · ដឹកចេញ)?\nរបាយការណ៍លុយមិនត្រូវលុបទេ')){db.q=[];db.rs=Date.now();qf='p';save();renderQ()}">Reset</button></span></div><div id="qc"></div><div id="queue"></div></div></section>
 
@@ -200,8 +203,6 @@ function tab(i){document.querySelectorAll('.pg').forEach((p,j)=>p.classList.togg
 // logo
 function renderLogo(){if(db.logo&&db.logo.t==='វីរះប៊ុនថាំ ត្មាតពង ដឹកដល់ផ្ទះ'){db.logo.t='VET សំរាប់តេហៅអតិថិជន';save()}const l=db.logo;$('logo').textContent=l.t;$('logo').style.fontSize=l.s+'px';$('logo').style.color=l.c;$('lt').value=l.t;$('mt').value=db.msg;$('tgs').value=db.tgsec||3;$('ls').value=l.s;$('lc').value=l.c}
 function saveLogo(){db.logo={t:$('lt').value,s:+$('ls').value,c:$('lc').value};save();$('logo').textContent=db.logo.t;$('logo').style.fontSize=db.logo.s+'px';$('logo').style.color=db.logo.c}
-function backup(){try{const b=new Blob([JSON.stringify(db)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='deliver-home-backup-'+dkey()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('✅ បានទាញ Backup')}catch(e){toast('⚠️ ទាញ Backup មិនបាន')}}
-function restore(inp){const f=inp.files[0];inp.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.c))throw 0;if(!confirm('ស្តារទិន្នន័យ '+x.c.length+' អតិថិជន? ទិន្នន័យបច្ចុប្បន្ននឹងត្រូវជំនួស។'))return;db=Object.assign({c:[],h:[],d:[],q:[],logo:db.logo,auto:true,msg:db.msg},x);save();renderLogo();renderQ();toast('✅ បានស្តារទិន្នន័យ')}catch(e){toast('⚠️ ឯកសារមិនត្រឹមត្រូវ')}};r.readAsText(f)}
 function pruneQ(){const td=dkey(),n=db.q.length;db.q.forEach(x=>{if(!x.t)x.t=Date.now()});db.q=db.q.filter(x=>x.bad||dkey(x.t)===td);if(db.q.length!==n){save();renderQ()}}
 // form
 const OPS={Smart:['#16a34a','010 015 016 069 070 081 086 087 093 096 098'],Cellcard:['#f59e0b','011 012 014 017 061 076 077 078 085 089 092 095 099'],Metfone:['#0ea5e9','031 060 066 067 068 071 088 090 097'],qb:['#8b5cf6','013 080 083 084'],Seatel:['#0d9488','018'],CooTel:['#db2777','038']};
@@ -267,7 +268,7 @@ function fbCopy(t){try{const a=document.createElement('textarea');a.value=t;a.se
 function cpMsg(t){try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).catch(()=>fbCopy(t));else fbCopy(t)}catch(e){fbCopy(t)}}
 function tgMsg(cid,p){const c=db.c.find(k=>k.id===cid),n=p.replace(/\D/g,'').replace(/^0/,'855');
  let t=db.msg.replace('{ឈ្មោះ}',c?c.n:'').replace('{ថ្លៃ}',c?money(c.f):'');if(!c)t=t.replace(/ {2,}/g,' ');
- cpMsg(t);tgPend(p);tgOpen(n);setTimeout(()=>setSt('📋 បានចម្លងសារ — Paste ក្នុង Telegram រួចចុចផ្ញើ'),0)}
+ cpMsg(t);tgPend(p);tgOpen(n);setSt('📋 បានចម្លងសារ — Paste ក្នុង Telegram រួចចុចផ្ញើ')}
 function okNum(n){const f=phoneInfo(n);return !!f.op&&f.d.length===f.need}
 function tok(r,sd,same){return r+(same?' ⚠':'')+(!okNum(r)&&sd?' » '+sd:'')}
 function splitNums(str){const out=[];String(str||'').replace(/(?<!\d)0\d{8,19}(?!\d)/g,run=>{if(run.length>=18&&run.length<=20){for(const a of [9,10]){const b=run.length-a;if(b!==9&&b!==10)continue;const l=run.slice(0,a),r=run.slice(a),fl=phoneInfo(l),fr=phoneInfo(r);if(fl.op&&fl.d.length===fl.need&&fr.op&&fr.d.length===fr.need){out.push(l,r);return ''}}}out.push(run);return ''});return out}
@@ -354,9 +355,10 @@ async function impProcess(f,append){const nm=(f.name||'').toLowerCase();
   const prev=append?$('impt').value.trim():'';$('impt').value=(prev?prev+'\n':'')+lines.join('\n');impSum();if(!parseNums($('impt').value).ok.length)toast('⚠️ រកមិនឃើញលេខត្រឹមត្រូវ')}catch(e){toast('⚠️ អានឯកសារមិនបាន — សូមចម្លងអត្ថបទ ហើយ Paste ជំនួស')}}
 renderLogo();tab(0);document.querySelectorAll('.tgi').forEach(e=>e.innerHTML=TIMG2);pruneQ();setInterval(pruneQ,60000);document.addEventListener('visibilitychange',pruneQ);loadRemote();setTimeout(tgCheck,300);
 
+document.addEventListener('touchstart',()=>{},{passive:true});
 (function(){const q=document.getElementById('queue');let sx=0,sy=0,dn=null;
 const T=e=>e.target.closest&&e.target.closest('a.tel,button.logo-only');
 q.addEventListener('pointerdown',e=>{dn=T(e)||null;sx=e.clientX;sy=e.clientY},{passive:true});
-q.addEventListener('pointerup',e=>{const a=T(e);if(!a||a!==dn||e.pointerType==='mouse')return;if(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10)return;a._t=Date.now();a._fired=0;if(a.tagName==='A')location.href=a.getAttribute('href');else a.click()},{passive:true});
+q.addEventListener('pointerup',e=>{const a=T(e);if(!a||a!==dn||e.pointerType==='mouse')return;if(Math.abs(e.clientX-sx)>16||Math.abs(e.clientY-sy)>16)return;a._t=Date.now();a._fired=0;if(a.tagName==='A')location.href=a.getAttribute('href');else a.click()},{passive:true});
 q.addEventListener('click',e=>{const a=T(e);if(!a)return;if(a._t&&Date.now()-a._t<1500){if(a._fired){a._fired=0;a._t=0;e.preventDefault();e.stopPropagation();return}a._fired=a.tagName!=='A'?1:0;if(a.tagName==='A'){e.preventDefault();a._t=0}}},true);})();
 </script></body></html>
