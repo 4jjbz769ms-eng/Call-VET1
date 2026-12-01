@@ -152,7 +152,7 @@ nav{justify-content:center}
 <div class="card"><b>១. ជ្រើសឯកសារ PDF / Excel / .csv / .txt (ឬរូបភាពក្នុងទូរស័ព្ទ)</b><button class="b" style="width:100%;margin-top:8px" onclick="$('impf').click()">📁 ជ្រើសឯកសារ</button><input id="impf" type="file" accept="image/*,.pdf,.xlsx,.csv,.txt,application/pdf,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="impFile(this)"></div>
 <div class="card"><b>២. Paste លេខ ឬ Paste រូបភាព (Screenshot/PNG)</b><textarea id="impt" rows="1" style="margin-top:8px;height:42px;min-height:42px;resize:none;overflow:hidden" oninput="impSum()" onpaste="impPaste(event)" placeholder="Paste លេខ ឬរូបភាពនៅទីនេះ"></textarea><div id="imps" style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.7"></div></div>
 <button class="b okc" aria-label="យល់ព្រម" title="យល់ព្រម" onclick="impAdd()">យល់ព្រម</button>
-<div class="card" style="padding-top:6px"><div class="row" style="justify-content:space-between;margin:0"><b style="color:#2f8bff;font-size:16px;-webkit-text-stroke:.5px #2f8bff;text-shadow:0 1px 1px rgba(37,99,235,.12)">លទ្ធផល</b><span style="display:flex;gap:6px"><button class="b r" style="padding:4px 10px;font-size:12px;border-radius:9px" onclick="if(confirm('Reset លេខទាំងអស់ (ត្រូវហៅ · តេរួច · មិនលើក · តេមិនចូល · ដឹកចេញ)?\nរបាយការណ៍លុយមិនត្រូវលុបទេ')){db.q=[];db.rs=Date.now();qf='p';save();renderQ()}">Reset</button></span></div><div id="qc"></div><div id="queue"></div></div></section>
+<div class="card" style="padding-top:6px"><div class="row" style="justify-content:space-between;margin:0"><b style="color:#2f8bff;font-size:16px;-webkit-text-stroke:.5px #2f8bff;text-shadow:0 1px 1px rgba(37,99,235,.12)">លទ្ធផល</b><span style="display:flex;gap:6px"><button class="b r" style="padding:4px 10px;font-size:12px;border-radius:9px" onclick="if(confirm('Reset លេខទាំងអស់ (ត្រូវហៅ · តេរួច · មិនលើក · តេមិនចូល)?')){db.q=[];db.rs=Date.now();qf='p';save();renderQ()}">Reset</button></span></div><div id="qc"></div><div id="queue"></div></div></section>
 
 
 </main>
@@ -217,7 +217,7 @@ function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='
 const allPhones=()=>db.c.flatMap(c=>c.p.map(p=>({cid:c.id,p})));
 const QS={noans:'#e5484d',later:'#f59e0b',pickup:'#16a34a'};
 let qf='p';
-function qFilter(k){const was=qf;if(was===k)return;qf=k;if(was==='sent'||qf==='sent'){renderQ();return}document.querySelectorAll('#qc .qp[onclick]').forEach(e=>e.classList.toggle('on',e.getAttribute('onclick')==="qFilter('"+qf+"')"));applyF()}
+function qFilter(k){const was=qf;if(was===k)return;qf=k;document.querySelectorAll('#qc .qp[onclick]').forEach(e=>e.classList.toggle('on',e.getAttribute('onclick')==="qFilter('"+qf+"')"));applyF()}
 function qSt(i,k){const x=db.q[i];if(!x)return;x.s=x.s===k?'':k;save();renderQ();toast({'':'↩️ ត្រូវហៅ',pickup:'✅ តេរួច',noans:'📵 មិនលើក',later:'📴 តេមិនចូល'}[x.s||''])}
 function cp(p){return `<button class="cp" data-p="${esc(p)}" onclick="cpNum(this)" aria-label="ចម្លងលេខ">ចម្លង</button>`}
 function cpNum(b){const t=b.dataset.p;const ok=()=>{b.textContent='✓';b.classList.add('ok');clearTimeout(b._t);b._t=setTimeout(()=>{b.textContent='ចម្លង';b.classList.remove('ok')},300)};
@@ -225,16 +225,15 @@ function cpNum(b){const t=b.dataset.p;const ok=()=>{b.textContent='✓';b.classL
  function fb(){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('⚠️ ចម្លងមិនបាន')}a.remove()}}
 const em=t=>String(t).replace(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u,'<span class="ei">$1</span>'),colG=new Set(),GAR='<svg viewBox="0 0 24 24"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg>';
 function togG(h){const k=h.dataset.g,c=!colG.has(k);c?colG.add(k):colG.delete(k);h.classList.toggle('co',c);h.setAttribute('aria-expanded',!c);const b=h.nextElementSibling;if(b&&b.classList.contains('gb'))b.classList.toggle('c',c)}
-function renderQ(){const rk={'':0,noans:1,later:2,pickup:3},OR=['Smart','Metfone','Cellcard','Seatel','qb','CooTel'],oi=p=>{const k=OR.indexOf(phoneInfo(p).op);return k<0?99:k},on=p=>phoneInfo(p).op||'ផ្សេងៗ',SI={'':'',noans:'📵 ',later:'📴 ',pickup:'✅ '};
+function renderQ(){const rk={'':0,noans:1,later:2,pickup:3},OR=['Smart','Metfone','Cellcard','Seatel','qb','CooTel'],OP=new Map(db.q.map(x=>[x.p,phoneInfo(x.p).op])),oi=p=>{const k=OR.indexOf(OP.get(p));return k<0?99:k},on=p=>OP.get(p)||'ផ្សេងៗ',SI={'':'',noans:'📵 ',later:'📴 ',pickup:'✅ '};
  const R=x=>x.bad?0.5:rk[x.s||''];const rows=db.q.map((x,i)=>({x,i})).sort((a,b)=>(R(a.x)-R(b.x))||(oi(a.x.p)-oi(b.x.p))||(a.i-b.i));
  let vis=rows;const gc={};vis.forEach(({x})=>{const g=x.bad?'bad':(x.s||'')+'|'+on(x.p);gc[g]=(gc[g]||0)+1});
  const cnt={'':0,noans:0,later:0,pickup:0};db.q.forEach(x=>{cnt[x.bad?'':(x.s||'')]++});const badN=db.q.filter(x=>x.bad).length;
- const cm=new Map(db.c.map(k=>[k.id,k])),td=dkey(),rs=db.rs||0,sentRows=db.d.filter(r=>r.k===td&&r.t>=rs),sent=sentRows.length,unreg=0;
+ const cm=new Map(db.c.map(k=>[k.id,k]));
  const ch=(k,bg,t,n)=>`<span class="qp${qf===k?' on':''}" style="background:${bg}" onclick="qFilter('${k}')">${em(t)}<b>${n}</b></span>`;
- $('qc').innerHTML=(db.q.length||sent)?ch('p','#0b7a75','ត្រូវហៅ',cnt[''])+ch('pickup','#16a34a','✅ តេរួច',cnt.pickup)+ch('noans','#e5484d','📵 មិនលើក',cnt.noans)+ch('later','#f59e0b','📴 តេមិនចូល',cnt.later):'';
- const sentHtml=qf!=='sent'?'':sentRows.length?`<div class="grp" style="--g:#8b5cf6">ដឹកចេញ · ${sentRows.length}</div>`+sentRows.map(r=>{const c=db.c.find(k=>k.p.includes(r.p)),t=new Date(r.t),h=t.getHours(),tm=String(h%12||12).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0')+' '+(h<12?'AM':'PM');return `<div class="item"><span>📤</span><div class="i"><b>${esc(r.p)}</b>${opb(r.p)}${cp(r.p)}<small>${esc(c?c.n:'')} · ${money(r.f)} · ${tm}</small></div></div>`}).join(''):'<small>មិនទាន់មានដឹកចេញ</small>';
+ $('qc').innerHTML=db.q.length?ch('p','#0b7a75','ត្រូវហៅ',cnt[''])+ch('pickup','#16a34a','✅ តេរួច',cnt.pickup)+ch('noans','#e5484d','📵 មិនលើក',cnt.noans)+ch('later','#f59e0b','📴 តេមិនចូល',cnt.later):'';
  let last='';
- $('queue').innerHTML=qf==='sent'?sentHtml:vis.length?vis.map(({x,i})=>{const c=cm.get(x.cid),s=x.s||'',g=x.bad?'bad':s+'|'+on(x.p);let head='';
+ $('queue').innerHTML=vis.length?vis.map(({x,i})=>{const c=cm.get(x.cid),s=x.s||'',g=x.bad?'bad':s+'|'+on(x.p);let head='';
   if(g!==last){const co=colG.has(g),pre=last?'</div>':'';last=g;const lab=x.bad?`❌ លេខខុស · ${gc[g]}`:`${SI[s]}${on(x.p)} · ${gc[g]}`,ds=x.bad?'p':(s||'p'),gcol=x.bad?'#b91c1c':(OPS[on(x.p)]||['#64748b'])[0];head=pre+`<div data-s="${ds}" class="grp gh${co?' co':''}" data-g="${esc(g)}" role="button" aria-expanded="${!co}" onclick="togG(this)" style="--g:${gcol}"><span>${em(lab)}</span><span class="gar">${GAR}</span></div><div class="gb${co?' c':''}">`}
   const b=(k,t)=>`<button class="stb${s===k?' on':''}" style="--k:${QS[k]}" onclick="qSt(${i},'${k}')">${em(t)}</button>`,
   sts=`<div class="sts">${b('pickup','✅ តេរួច')}${b('noans','📵 មិនលើក')}${b('later','📴 តេមិនចូល')}</div>`,
@@ -284,14 +283,15 @@ function parseNums(text){text=String(text||'');let tokens,mode='plain',miss=0;
  const badSeen=new Set();
  tokens.forEach(t=>{const parts=String(t).split('»'),raw=parts[0].trim(),sn=(parts[1]||'').replace(/\D/g,''),wf=/⚠/.test(raw);if(!raw)return;if(raw.replace(/\D/g,'').length<7)return;let d=normPhone(raw);if(d&&d[0]!=='0'){const z='0'+d,g=phoneInfo(z);if(g.op&&z.length===g.need)d=z}const f=phoneInfo(d);if(!d||!f.op||d.length!==f.need){const bd=raw.replace(/\D/g,'');if(!badSeen.has(bd)){badSeen.add(bd);bad.push({r:bd,sn})}return}if(wf)warn[d]=1;if(seen.has(d)){dup++;cnt[d]++;return}seen.add(d);cnt[d]=1;ok.push(d)});
  return{ok,bad,dup,cnt,warn,mode,miss}}
-function impClear(){try{$('impt').value='';$('imps').innerHTML='';$('impf').value='';PDFJS=null;window.Tesseract=undefined;document.querySelectorAll('script[src*="tesseract"]').forEach(e=>e.remove())}catch(e){}}
+let impGen=0;
+function impClear(){impGen++;try{const o=$('impf'),n=o.cloneNode(true);n.value='';o.replaceWith(n);$('impt').value='';$('impt').blur();$('imps').innerHTML='';}catch(e){}}
 function impClose(){impClear()}
-function impSum(){const r=parseNums($('impt').value),known=r.ok.filter(p=>db.c.some(c=>c.p.includes(p))).length,inq=r.ok.filter(p=>db.q.some(x=>x.p===p)).length;
- $('imps').innerHTML=r.ok.length||r.bad.length?(r.mode==='table'?`📄 តារាងទទួលអីវ៉ាន់៖ យកតែជួរ <u>“លេខទទួល”</u> (រាប់តាមចំនួនអីវ៉ាន់)<br>`:r.mode==='call'?`📄 តារាងហៅ៖ យកតែ <u>លេខអ្នកទទួល</u><br>`:'')+`✅ លេខត្រឹមត្រូវ ${r.ok.length}<br>🟢 មានក្នុង “ផ្ទុកព័ត៌មាន” ${known} · ⚠️ មិនទាន់បញ្ចូល ${r.ok.length-known}`+(r.dup?`<br>♻️ ស្ទួន ${r.dup} (រាប់ជាចំនួនកញ្ចប់ ×)`:'')+(inq?`<br>📋 មានក្នុងបញ្ជីរួច ${inq} (រំលង)`:'')+(Object.keys(r.warn).length?`<br><span class="bad">⚠️ លេខផ្ញើ ដូចលេខទទួល ${Object.keys(r.warn).length}</span>`:'')+(r.miss?`<br><span class="bad">⚠️ ជួរខ្វះលេខ ${r.miss}</span>`:'')+(r.bad.length?`<br><span class="bad">❌ លេខខុស ${r.bad.length} (នឹងបន្ថែមជាក្រុម “លេខខុស”)៖ ${r.bad.slice(0,8).map(b=>esc(b.r)).join(', ')}${r.bad.length>8?'…':''}</span>`:''):''}
-function impAdd(){const r=parseNums($('impt').value);if(!r.ok.length&&!r.bad.length)return toast('⚠️ មិនមានលេខ');let add=0,unk=0,nb=0;
- r.ok.forEach(p=>{if(db.q.some(x=>x.p===p))return;const c=db.c.find(k=>k.p.includes(p)),o={cid:c?c.id:null,p,t:Date.now()};if(r.cnt[p]>1)o.k=r.cnt[p];if(r.warn[p])o.w=1;db.q.push(o);add++;if(!c)unk++});
+function impSum(){const r=parseNums($('impt').value),inq=r.ok.filter(p=>db.q.some(x=>x.p===p)).length;
+ $('imps').innerHTML=r.ok.length||r.bad.length?(r.mode==='table'?`📄 តារាងទទួលអីវ៉ាន់៖ យកតែជួរ <u>“លេខទទួល”</u> (រាប់តាមចំនួនអីវ៉ាន់)<br>`:r.mode==='call'?`📄 តារាងហៅ៖ យកតែ <u>លេខអ្នកទទួល</u><br>`:'')+`✅ លេខត្រឹមត្រូវ ${r.ok.length}`+(r.dup?`<br>♻️ ស្ទួន ${r.dup} (រាប់ជាចំនួនកញ្ចប់ ×)`:'')+(inq?`<br>📋 មានក្នុងបញ្ជីរួច ${inq} (រំលង)`:'')+(Object.keys(r.warn).length?`<br><span class="bad">⚠️ លេខផ្ញើ ដូចលេខទទួល ${Object.keys(r.warn).length}</span>`:'')+(r.miss?`<br><span class="bad">⚠️ ជួរខ្វះលេខ ${r.miss}</span>`:'')+(r.bad.length?`<br><span class="bad">❌ លេខខុស ${r.bad.length} (នឹងបន្ថែមជាក្រុម “លេខខុស”)៖ ${r.bad.slice(0,8).map(b=>esc(b.r)).join(', ')}${r.bad.length>8?'…':''}</span>`:''):''}
+function impAdd(){const r=parseNums($('impt').value);if(!r.ok.length&&!r.bad.length)return toast('⚠️ មិនមានលេខ');let add=0,nb=0;
+ r.ok.forEach(p=>{if(db.q.some(x=>x.p===p))return;const c=db.c.find(k=>k.p.includes(p)),o={cid:c?c.id:null,p,t:Date.now()};if(r.cnt[p]>1)o.k=r.cnt[p];if(r.warn[p])o.w=1;db.q.push(o);add++});
  r.bad.forEach(b=>{if(!b.r||db.q.some(x=>x.p===b.r))return;const o={cid:null,p:b.r,t:Date.now(),bad:1};if(b.sn)o.sn=b.sn;db.q.push(o);nb++});
- qf='p';save();renderQ();impClose();toast('✅ បន្ថែម '+add+' លេខ'+(unk?' · ⚠️ '+unk+' មិនទាន់បញ្ចូល':'')+(nb?' · ❌ '+nb+' លេខខុស':''))}
+ qf='p';save();renderQ();impClose();toast('✅ បន្ថែម '+add+' លេខ'+(nb?' · ❌ '+nb+' លេខខុស':''))}
 function fixBad(i){const x=db.q[i];if(!x)return;const v=prompt('វាយលេខត្រឹមត្រូវ'+(x.sn?' (អ្នកផ្ញើ '+x.sn+')':''),x.p);if(v==null)return;const d=normPhone(v),f=phoneInfo(d);if(!d||!f.op||d.length!==f.need){toast('⛔ លេខនៅតែមិនត្រឹមត្រូវ');return}
  if(db.q.some((y,j)=>j!==i&&!y.bad&&y.p===d))db.q.splice(i,1);else{x.p=d;delete x.bad;delete x.sn;const c=db.c.find(k=>k.p.includes(d));x.cid=c?c.id:null}
  qf='p';save();renderQ();toast('✅ កែលេខរួច')}
@@ -345,14 +345,14 @@ async function loadTess(){if(window.Tesseract)return window.Tesseract;await new 
 async function ocrNums(file){const T=await loadTess(),w=await T.createWorker('eng');try{await w.setParameters({tessedit_pageseg_mode:'11',tessedit_char_whitelist:'0123456789'});let src=file;try{src=await prepImage(file)}catch(e){}const r=await w.recognize(src);return ocrRows((r.data.words||[]).map(x=>({t:x.text,x0:x.bbox.x0,y0:x.bbox.y0,x1:x.bbox.x1,y1:x.bbox.y1})))}finally{await w.terminate()}}
 async function impFile(inp){const f=inp.files[0];inp.value='';if(f)impProcess(f,false)}
 function impPaste(e){const cd=e.clipboardData;if(!cd)return;let f=null;for(const it of (cd.items||[])){if(it.kind==='file'&&/^image\//.test(it.type)){f=it.getAsFile();break}}if(!f&&cd.files&&cd.files.length&&/^image\//.test(cd.files[0].type))f=cd.files[0];if(f){e.preventDefault();impProcess(f,true)}}
-async function impProcess(f,append){const nm=(f.name||'').toLowerCase();
+async function impProcess(f,append){const g=impGen,nm=(f.name||'').toLowerCase();
  try{let lines;
   if(f.type.startsWith('image/')||/\.(png|jpe?g|webp|heic|heif|gif|bmp)$/.test(nm)){toast('⏳ កំពុងអានរូបភាព… (លើកដំបូងអាចយូរ)');const r=await ocrNums(f);lines=r.lines;toast('🖼️ អានរូបភាព៖ '+r.rows+' ជួរ · '+lines.length+' លេខ'+(r.skip?' · រំលង '+r.skip:'')+' — សូមពិនិត្យមើលឡើងវិញ')}
   else if(nm.endsWith('.pdf')){toast('⏳ កំពុងអាន PDF…');const r=await pdfReceivers(await f.arrayBuffer());lines=r.nums;toast('📄 PDF '+r.pages+' ទំព័រ · '+r.rows+' ជួរ · អ្នកទទួល '+r.nums.length)}
   else if(nm.endsWith('.xlsx')){lines=pickCol(xlsxRows(await unzipX(await f.arrayBuffer())))}
   else if(nm.endsWith('.xls')){return toast('⚠️ សូមរក្សាទុកជា .xlsx ឬ .csv')}
   else{lines=pickCol((await f.text()).split(/\r?\n/).map(l=>(l.match(/("([^"]*)"|[^,;\t]+)/g)||[]).map(c=>c.replace(/^"|"$/g,''))))}
-  const prev=append?$('impt').value.trim():'';$('impt').value=(prev?prev+'\n':'')+lines.join('\n');impSum();if(!parseNums($('impt').value).ok.length)toast('⚠️ រកមិនឃើញលេខត្រឹមត្រូវ')}catch(e){toast('⚠️ អានឯកសារមិនបាន — សូមចម្លងអត្ថបទ ហើយ Paste ជំនួស')}}
+  if(g!==impGen)return;const prev=append?$('impt').value.trim():'';$('impt').value=(prev?prev+'\n':'')+lines.join('\n');impSum();if(!parseNums($('impt').value).ok.length)toast('⚠️ រកមិនឃើញលេខត្រឹមត្រូវ')}catch(e){toast('⚠️ អានឯកសារមិនបាន — សូមចម្លងអត្ថបទ ហើយ Paste ជំនួស')}}
 renderLogo();tab(0);document.querySelectorAll('.tgi').forEach(e=>e.innerHTML=TIMG2);pruneQ();setInterval(pruneQ,60000);document.addEventListener('visibilitychange',pruneQ);loadRemote();setTimeout(tgCheck,300);
 
 document.addEventListener('touchstart',()=>{},{passive:true});
