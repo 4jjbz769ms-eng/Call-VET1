@@ -131,14 +131,20 @@ table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px so
 nav{justify-content:center}
 .item.q>.b.logo-only.tgred .ti{filter:hue-rotate(150deg) saturate(2.4) brightness(.95)}
 .okc{display:block;margin:0 auto 10px;width:58px;height:58px;min-width:58px;padding:0!important;border-radius:50%!important;background:#fdba74!important;color:#7c2d12!important;font-size:12px!important;line-height:1;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(234,138,40,.35)}
-#impt{background:var(--pri)!important;color:#fff!important;border:0!important;font-weight:700}
-#impt::placeholder{color:rgba(255,255,255,.85)}
+#impt{flex:1;min-width:0;height:48px;min-height:48px;margin:0!important;resize:none;overflow:hidden;background:#fef9c3!important;color:#422006!important;border:2px dashed #f59e0b!important;border-radius:12px;font-weight:700;padding:10px 12px}
+#impt:focus{background:#fffbeb!important;border-color:#ea580c!important;outline:0}
+#impt::placeholder{color:#a16207;font-weight:700}
+.irow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ifile{flex:1;min-width:0;height:48px;margin:0!important}
+.okc2{flex:none;width:56px;height:56px;min-width:56px;padding:0!important;border-radius:50%!important;background:#fdba74!important;color:#431407!important;font-size:12px!important;line-height:1;font-weight:800;white-space:nowrap;box-shadow:0 2px 6px rgba(234,138,40,.35)}
 .item.q>.b.tel,.item.q>.b.logo-only{width:40px;min-width:40px;height:40px;touch-action:manipulation;transition:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .item.q>.b.logo-only .ti,.item.q>.b.logo-only img{width:40px;height:40px;border-radius:12px}
 .item.q>.b.tel:active,.item.q>.b.logo-only:active{transform:scale(.86);filter:brightness(.88)}
 .pk{display:inline-flex;align-items:center;gap:4px;margin-top:4px;padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,#fb923c,#f97316);color:#fff;font-size:13px;font-weight:800;box-shadow:0 2px 6px rgba(249,115,22,.35)}
 .wn2{display:block;margin-top:7px;padding:8px 10px;border-radius:10px;background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;font-size:15px;font-weight:800;text-align:center;box-shadow:0 2px 8px rgba(185,28,28,.4)}
 .wn2 .alr{height:40px;width:auto;vertical-align:middle;margin-right:4px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+#queue{border-top:0!important}
+#queue::before{top:0!important;left:0!important;right:0!important;width:auto!important;height:5px!important;transform:none!important;border-radius:5px!important;background:linear-gradient(90deg,#8b5cf6,#3b82f6,#22d3ee,#22c55e,#facc15,#f97316,#ef4444)!important;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 </style></head><body>
 <header><div id="logo"></div><div id="st" style="font-size:11px;opacity:.85;margin-top:4px"></div><button id="logoBtn" onclick="$('logoSet').classList.add('on')" aria-label="Setting">⚙️</button></header>
 <div id="logoSet"><div class="sh"><b>⚙️</b><button class="b r" onclick="$('logoSet').classList.remove('on')" aria-label="បិទ">✕ បិទ</button></div><div class="sb">
@@ -152,9 +158,8 @@ nav{justify-content:center}
 
 
 <section class="pg" id="p2">
-<div class="card"><b>១. ជ្រើសឯកសារ PDF / Excel / .csv / .txt (ឬរូបភាពក្នុងទូរស័ព្ទ)</b><button class="b" style="width:100%;margin-top:8px" onclick="$('impf').click()">📁 ជ្រើសឯកសារ</button><input id="impf" type="file" accept="image/*,.pdf,.xlsx,.csv,.txt,application/pdf,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="impFile(this)"></div>
-<div class="card"><b>២. Paste លេខ ឬ Paste រូបភាព (Screenshot/PNG)</b><textarea id="impt" rows="1" style="margin-top:8px;height:42px;min-height:42px;resize:none;overflow:hidden" oninput="impSum()" onpaste="impPaste(event)" placeholder="Paste លេខ ឬរូបភាពនៅទីនេះ"></textarea><div id="imps" style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.7"></div></div>
-<button class="b okc" aria-label="យល់ព្រម" title="យល់ព្រម" onclick="impAdd()">យល់ព្រម</button>
+<div class="card"><b>១. ជ្រើសឯកសារ PDF / Excel / .csv / .txt (ឬរូបភាពក្នុងទូរស័ព្ទ)</b><div class="irow"><button class="b ifile" onclick="$('impf').click()">📁 ជ្រើសឯកសារ</button><button class="b okc2" aria-label="យល់ព្រម" title="យល់ព្រម" onclick="impAdd()">យល់ព្រម</button></div><input id="impf" type="file" accept="image/*,.pdf,.xlsx,.csv,.txt,application/pdf,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none" onchange="impFile(this)"></div>
+<div class="card"><b>២. Paste លេខ ឬ Paste រូបភាព (Screenshot/PNG)</b><div class="irow"><textarea id="impt" rows="1" oninput="impSum()" onpaste="impPaste(event)" placeholder="✍️ Paste លេខ ឬរូបភាពនៅទីនេះ"></textarea><button class="b okc2" aria-label="យល់ព្រម" title="យល់ព្រម" onclick="impAdd()">យល់ព្រម</button></div><div id="imps" style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.7"></div></div>
 <div class="card" style="padding-top:6px"><div class="row" style="justify-content:space-between;margin:0"><b style="color:#2f8bff;font-size:16px;-webkit-text-stroke:.5px #2f8bff;text-shadow:0 1px 1px rgba(37,99,235,.12)">លទ្ធផល</b><span style="display:flex;gap:6px"><button class="b r" style="padding:4px 10px;font-size:12px;border-radius:9px" onclick="if(confirm('Reset លេខទាំងអស់ (ត្រូវហៅ · តេរួច · មិនលើក · តេមិនចូល)?')){db.q=[];db.rs=Date.now();qf='p';save();renderQ()}">Reset</button></span></div><div id="qc"></div><div id="queue"></div></div></section>
 
 
